@@ -1,0 +1,4 @@
+Poly Haven - CC0 1.0
+Wood Floor - Dimitrios Savva - https://polyhaven.com/a/wood_floor
+White Plaster 02 - Rob Tuytel - https://polyhaven.com/a/white_plaster_02
+Resized and embedded locally; colors and lighting adjusted in JavaScript.

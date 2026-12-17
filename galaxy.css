@@ -1,0 +1,403 @@
+/* Galaxy typography */
+@font-face{font-family:Graffiti;src:url('graffiti-bubble.ttf') format('truetype');font-display:swap}
+#brand{align-items:center;line-height:1.02;margin:2.6vh 0 4.4vh;width:100%}
+#brand span,#brand strong,.nav span{font-family:Graffiti,"Segoe Print",cursive;font-weight:400;letter-spacing:-.035em;transform:none;text-shadow:none}
+#brand span{font-size:clamp(16px,2.65vw,48px);max-width:100%;padding:.08em .14em}
+#brand strong{font-size:clamp(30px,5.6vw,105px);padding:.02em .1em;margin-top:0;color:#fff}
+#brand span,.nav span,.add{background-image:none;background-clip:border-box;-webkit-background-clip:border-box;color:#b88ce9;-webkit-text-fill-color:currentColor}
+#brand span{filter:brightness(2.1) saturate(1.2) drop-shadow(0 1px 1px #0008);-webkit-text-stroke:.35px #c6b8ef}
+.nav span{font-size:clamp(17px,2vw,36px);display:inline-block;padding:.12em .14em;filter:brightness(1.45) saturate(1.2)}
+.add{background-image:none;background:#fff;color:#40335f;-webkit-text-fill-color:currentColor}
+@media(max-width:760px) and (orientation:portrait){#brand{flex-direction:row;gap:2vw;margin:0 0 1.5vh}#brand span{font-size:5vw}#brand strong{font-size:8vw} .nav span{font-size:3.7vw}}
+
+/* Chunky street lettering */
+#brand span,#brand strong,.nav span{letter-spacing:-.045em;line-height:1.08;font-weight:400}
+#brand span{font-size:clamp(13px,2.25vw,43px);-webkit-text-stroke:.3px #c8b7ef;filter:brightness(2) drop-shadow(2px 3px 0 #25242a);}
+#brand strong{font-size:clamp(25px,4.55vw,85px);color:#fff;-webkit-text-stroke:1px #222;paint-order:stroke fill;text-shadow:2px 3px 0 #aaa,4px 6px 0 #262629,5px 7px 0 #262629;}
+.nav span{font-size:clamp(14px,1.65vw,31px);letter-spacing:-.04em;filter:brightness(1.35);}
+@media(max-width:760px) and (orientation:portrait){#brand span{font-size:4vw}#brand strong{font-size:6.5vw}.nav span{font-size:3.05vw}}
+/* Restore original-style condensed menu lettering; graffiti remains on logo only. */
+@font-face{font-family:MenuCondensed;src:url('menu-condensed.ttf') format('truetype');font-weight:200 700;font-display:swap}
+.nav span{font-family:MenuCondensed,'Arial Narrow',Impact,sans-serif;font-weight:600;font-size:clamp(17px,2.12vw,40px);letter-spacing:-.035em;line-height:1.08;transform:scaleX(.85);padding:.08em .14em;filter:none;-webkit-text-stroke:0;text-shadow:none;background-image:none;background-clip:border-box;-webkit-background-clip:border-box;color:#b88ce9;-webkit-text-fill-color:currentColor}
+@media(max-width:760px) and (orientation:portrait){.nav span{font-size:4.2vw}}
+/* Clean logo inspired by the original reference. */
+@font-face{font-family:LogoHand;src:url('logo-hand.ttf') format('truetype');font-weight:400;font-display:swap}
+#brand{align-items:center;text-align:center;line-height:.9;margin:2.4vh 0 4.5vh;gap:0;overflow:visible}
+#brand span,#brand strong{display:block;width:max-content;max-width:none;background:none;-webkit-background-clip:border-box;background-clip:border-box;-webkit-text-fill-color:currentColor;-webkit-text-stroke:0;filter:none;text-shadow:none;padding:0;white-space:nowrap}
+#brand span{font-family:LogoHand,'Segoe Print',cursive;font-size:clamp(18px,3.35vw,65px);font-weight:400;letter-spacing:-.035em;color:#b88ce9;line-height:1.02;transform:scaleX(.85)}
+#brand strong{font-family:MenuCondensed,'Arial Narrow',sans-serif;font-size:clamp(42px,8.45vw,165px);font-weight:700;letter-spacing:-.045em;color:#fff;line-height:1.02;transform:scaleX(.68);margin-top:.1vh}
+@media(max-width:760px) and (orientation:portrait){#brand{flex-direction:row;gap:2vw;margin:0 0 1.5vh}#brand span{font-size:5vw;transform:none}#brand strong{font-size:8vw;transform:scaleX(.88)}}
+/* Light / dark interface themes. The 3D room is independent of the UI theme. */
+:root{--side:#595959;--panel:#858584df;--purple:#b88ce9}
+body.light{--side:#141616;--panel:#333535ee;--purple:#b88ce9}
+#stage,body.light #stage{background:radial-gradient(ellipse at 50% 65%,#393b30,#141718 85%)}
+#sidebar{background:var(--side)}body.light #sidebar{box-shadow:1px 0 #1a1c1c}
+#brand span,body.light #brand span{color:var(--purple)}#brand strong,body.light #brand strong{color:#fff}
+.nav{background:#fff;border-color:#b9b9b9}.nav:hover,.nav.active{background:#f4f4f4}
+.nav span{background:none;color:var(--purple);-webkit-text-fill-color:currentColor;-webkit-background-clip:border-box;background-clip:border-box}
+body.light .nav{background:#3b3b3b;border-color:#292b2b;box-shadow:inset 0 0 0 1px #454545}
+body.light .nav:hover,body.light .nav.active{background:#494949;border-color:#323434}
+body.light .nav span{text-shadow:0 1px 1px #171717}
+#theme{background:white;color:#202020;flex-shrink:0}#theme svg{width:clamp(24px,2.15vw,38px);height:clamp(24px,2.15vw,38px);display:block}
+body.light #theme{background:transparent;color:#fff}
+.notice{background:#656565e6}body.light .notice{background:#161818c7}body.light .notice:hover{background:#292b2b}
+body.light .room-row{background:#545757b5}body.light .room-row:hover,body.light .room-row.selected{background:#70637d}
+body.light .add,body.light .plain{background:#3b3b3b;border:2px solid #242626;color:var(--purple)}
+
+/* Two-sided rotating theme wheel */
+#theme,body.light #theme{--wheel-size:clamp(48px,5.5vw,110px);position:relative;display:block;width:var(--wheel-size);height:calc(var(--wheel-size) / 2);min-width:0;min-height:0;padding:0;border:0;border-radius:0 0 999px 999px;background:transparent;overflow:hidden;flex-shrink:0;isolation:isolate;box-shadow:none}
+#theme .theme-wheel{position:absolute;left:0;top:calc(var(--wheel-size) / -2);width:var(--wheel-size);height:var(--wheel-size);border-radius:50%;transform:rotate(0deg);transform-origin:center;transition:transform 320ms cubic-bezier(.65,0,.25,1);pointer-events:none;display:block;will-change:transform}
+#theme.theme-dark .theme-wheel{transform:rotate(180deg)}
+#theme .theme-wheel svg{display:block;width:100%;height:100%;max-width:none;max-height:none}
+#sidebar,.nav,.notice,#modal,.room-row,.add,.plain{transition:background-color 320ms ease,border-color 320ms ease,color 320ms ease,box-shadow 320ms ease}
+.nav{transition:width .16s,background-color 320ms ease,border-color 320ms ease,box-shadow 320ms ease}
+@media(max-width:760px) and (orientation:portrait){#theme,body.light #theme{position:absolute;left:3vw;top:0;--wheel-size:48px}}
+/* Theme transition is intentionally enabled at the player request. */
+
+#theme .theme-wheel{transition-property:transform;transition-duration:320ms;transition-timing-function:cubic-bezier(.65,0,.25,1)}
+#theme .theme-wheel{transition-timing-function:cubic-bezier(.45,0,.25,1)}
+/* Default room backdrop, independent of menu theme. */
+#stage,body.light #stage{background:radial-gradient(ellipse at 50% 66%,#52454a 0%,#342b34 51%,#19181e 100%)}
+/* Gameplay entry: shared 3D scene */
+#stage{transition:left 420ms cubic-bezier(.22,.61,.36,1),bottom 420ms cubic-bezier(.22,.61,.36,1)}
+body.game-view #stage{transition-delay:80ms}
+#sidebar{transition:background-color 320ms ease,border-color 320ms ease,color 320ms ease,box-shadow 320ms ease,transform 230ms cubic-bezier(.55,.05,.9,.6),opacity 230ms ease}
+#right{transition:transform 210ms ease,opacity 210ms ease;transform-origin:top right}
+body.game-view #stage{inset:0}
+body.game-view #sidebar{transform:translateX(-105%);opacity:0;pointer-events:none}
+body.game-view #right{transform:scale(.06);opacity:0;pointer-events:none}
+#gameHud{position:absolute;inset:0;z-index:4;pointer-events:none;font-family:Arial,sans-serif;opacity:0;visibility:hidden;transition:opacity 160ms ease,visibility 0s linear 160ms}
+body.game-view #gameHud{opacity:1;visibility:visible;transition:opacity 160ms ease 220ms,visibility 0s linear 220ms}
+.game-tools{position:absolute;top:0;display:flex;align-items:center;gap:3px;background:#2222269c;padding:3px 5px;border-radius:0 0 12px 12px;transform:translateY(-110%);transition:transform 200ms ease}
+body.game-view .game-tools{transform:translateY(0);transition-delay:170ms}
+.game-left{left:0}.game-right{right:0}
+.game-tools button{border:0;background:transparent;color:#fff;width:clamp(27px,2.65vw,52px);height:clamp(27px,2.65vw,52px);display:grid;place-items:center;padding:3px;border-radius:50%;pointer-events:auto;cursor:pointer}
+.game-tools button:disabled{opacity:1;cursor:default}
+.game-tools button:not(:disabled):hover{background:#ffffff26}
+.game-tools svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.game-tools .game-weather{background:#356c9c;border:2px solid #527a9b}
+.game-palette span{width:90%;height:90%;border-radius:50%;background:#26033d;border:2px solid #4a394e}
+#gameCameraHint{position:absolute;right:0;top:50%;transform:translate(35%,-50%) scale(.85);opacity:0;background:#1514196b;padding:10px 14px 12px;border-radius:13px 0 0 13px;text-align:right;color:#fff;font-size:clamp(11px,1.05vw,21px);line-height:1.25;text-shadow:0 1px 2px #0006;transition:transform 220ms ease,opacity 220ms ease}
+body.game-view #gameCameraHint{transform:translate(0,-50%) scale(1);opacity:1;transition-delay:350ms}
+#gameCameraHint strong{display:block;margin-bottom:12px;white-space:nowrap;font-weight:700}
+#gameCameraHint div{display:flex;align-items:center;justify-content:flex-end;gap:7px;margin-top:8px}
+#gameCameraHint svg{height:clamp(20px,2.05vw,38px);width:auto}
+@media(max-width:760px) and (orientation:portrait){body.game-view #sidebar{transform:translateY(105%)}#gameCameraHint{font-size:10px;padding:8px}.game-tools{gap:0;padding:2px}.game-tools button{width:26px;height:26px}}
+
+/* Stable gameplay transition: composite the existing WebGL canvas, never resize it. */
+#stage,body.light #stage,body.game-view #stage{inset:0;transition:none;background:#19181e}
+#stage::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 66%,#52454a 0%,#342b34 51%,#19181e 100%);transform:translateX(11.725vw) scaleX(.7655);transition:transform 420ms cubic-bezier(.22,.61,.36,1);will-change:transform}
+#stage canvas{position:relative;width:100%;height:100%;transform:translate3d(11.725vw,0,0);transition:transform 420ms cubic-bezier(.22,.61,.36,1);will-change:transform}
+body.game-view #stage::before,body.game-view #stage canvas{transform:translate3d(0,0,0);transition-delay:80ms}
+#failure{z-index:2}
+@media(max-width:760px) and (orientation:portrait){
+  #stage::before{transform:translateY(-12vh) scaleY(.76)}
+  #stage canvas{transform:translate3d(0,-12vh,0) scale(.76)}
+  body.game-view #stage::before,body.game-view #stage canvas{transform:translate3d(0,0,0)}
+}
+
+
+/* Climate selector: independent from the existing menu and camera. */
+#weatherButton{overflow:hidden;position:relative;background:var(--weather-icon,#356b96);border:1.5px solid #ffffff36;box-shadow:0 0 0 3px #16171b66;transition:background-color .24s,border-color .24s;touch-action:manipulation}
+#weatherButton:not(:disabled):hover{background:var(--weather-icon,#356b96);border-color:#ffffff80}
+#weatherGlyph{display:grid;place-items:center;width:100%;height:100%;pointer-events:none}
+#weatherGlyph svg{width:100%;height:100%;display:block}
+#weatherGlyph.weather-pop{animation:weatherPop .32s cubic-bezier(.2,.7,.25,1)}
+@keyframes weatherPop{0%{transform:scale(.4) rotate(-55deg);opacity:.2}65%{transform:scale(1.1) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+#weatherPanel{position:absolute;top:clamp(48px,3.7vw,77px);right:10px;width:min(410px,92vw);background:#29252edb;border-radius:14px;padding:10px;color:white;pointer-events:auto;font-family:Arial,sans-serif;box-shadow:0 5px 18px #0003;animation:weatherPanelIn .22s ease-out;z-index:5}
+@keyframes weatherPanelIn{from{opacity:0;transform:translateY(-8px) scale(.98)}to{opacity:1;transform:translateY(0) scale(1)}}
+#weatherPanel h2{font:700 28px MenuCondensed,Arial,sans-serif;letter-spacing:-.04em;text-align:center;margin:0 0 8px}
+.weather-control{background:#17151b70;border-radius:12px;padding:8px;margin-bottom:11px}
+.weather-row{display:flex;align-items:center;gap:8px}
+.weather-row input[type=range]{flex:1;min-width:0;height:7px;margin:0}
+.weather-row input[type=range]::-webkit-slider-thumb{border:0;width:19px;height:19px}
+.weather-symbol,.weather-temp span{width:35px;flex-shrink:0;text-align:center;font-size:26px;line-height:1}
+.weather-row input[type=number]{appearance:textfield;-moz-appearance:textfield;width:64px;border:0;border-radius:20px;background:white;color:#29252b;text-align:center;font:18px Arial;padding:2px}
+.weather-row input[type=number]::-webkit-inner-spin-button{appearance:none}
+.weather-row input[type=color]{padding:0;border:0;width:44px;height:25px;border-radius:3px;background:none;cursor:pointer}
+.weather-temp{margin-top:9px;padding-right:8px}
+.weather-temp input[type=range]{background:linear-gradient(90deg,#ff5325,#fff3da,#a3c4fa)}
+.weather-options{display:flex;align-items:center;gap:22px;padding:0 4px}
+.weather-options label{display:flex;align-items:center;gap:8px;cursor:pointer}
+.weather-options label span{width:38px;height:38px}
+.weather-options svg{width:100%;height:100%;display:block}
+.weather-options input{accent-color:#b6a0df;width:20px;height:20px}
+#wxReset{margin-left:auto;width:39px;height:39px;border:0;border-radius:50%;background:#ffb719;color:white;padding:5px}
+#stage::before{background:radial-gradient(ellipse at 50% 66%,var(--wx-bg1,var(--cp-bg1,#52454a)) 0%,var(--wx-bg2,var(--cp-bg2,#342b34)) 51%,var(--wx-bg3,var(--cp-bg3,#19181e)) 100%)}
+#weatherParticles{position:absolute;inset:0;pointer-events:none;overflow:hidden;opacity:0;transition:opacity .55s ease;z-index:0}
+#weatherParticles.wx-active{opacity:.5}
+#weatherParticles i{position:absolute;display:block;top:-8%;left:var(--x);animation:weatherFall var(--speed) linear infinite;animation-delay:var(--delay);width:1.2px;height:18px;background:linear-gradient(transparent,#a2d6fcaa);transform:rotate(13deg)}
+#weatherParticles.wx-snow i{width:4px;height:4px;border-radius:50%;background:#fff;animation-name:weatherSnow;box-shadow:0 0 4px #d7e8ff88}
+@keyframes weatherFall{to{transform:translate(-15vw,115vh) rotate(13deg)}}
+@keyframes weatherSnow{to{transform:translate(7vw,115vh) rotate(120deg)}}
+#stage canvas{z-index:1}
+body.mobile-mode #gameCameraHint{display:none!important}
+
+#stage{isolation:isolate;z-index:0}
+.game-tools .game-toggle{transition:color 180ms ease,background-color 180ms ease}.game-tools .game-toggle[aria-pressed="true"]{color:#52d873}.game-tools .game-toggle:active{transform:scale(.94)}
+body.video-view #gameCameraHint{opacity:0!important;visibility:hidden;pointer-events:none;transition:opacity 160ms ease,visibility 0s linear 160ms}body.video-view #weatherPanel{display:none!important}#gameVideoMode{transition:background-color .18s ease,transform .18s ease}#gameVideoMode[aria-pressed="true"]{background:#ffffff15}#gameVideoMode[aria-pressed="true"] svg circle,#gameVideoMode[aria-pressed="true"] svg path{fill:#fff}#gameVideoMode:active{transform:scale(.94)}
+body.video-view #gameCameraHint{display:none!important}
+
+/* Photo mode: clean viewport and one shutter, no changes to WebGL size. */
+body.photo-view #gameHud .game-tools{opacity:0;visibility:hidden;pointer-events:none;transition:opacity 180ms ease,visibility 0s linear 180ms}
+body.photo-view #gameHud .game-tools button{pointer-events:none}
+body.photo-view #gameCameraHint,body.photo-view #weatherPanel{display:none!important}
+#photoShutter{position:absolute;right:3.15vw;bottom:3.75vh;width:clamp(50px,4vw,80px);aspect-ratio:1;padding:8px;border:0;border-radius:50%;background:#fff;color:#414545;box-shadow:0 3px 8px #0004;pointer-events:auto;display:grid;place-items:center;animation:photoShutterIn 220ms ease-out;transition:transform .14s ease;z-index:6}
+#photoShutter svg{width:100%;height:100%}#photoShutter:active{transform:scale(.9)}#photoShutter:disabled{cursor:wait;opacity:.8}
+@keyframes photoShutterIn{from{opacity:0;transform:scale(.7)}to{opacity:1;transform:scale(1)}}
+#photoFlash{position:absolute;inset:0;background:white;opacity:0;pointer-events:none;z-index:7}
+#photoFlash.photo-flashing{animation:photoFlash .28s ease-out}
+@keyframes photoFlash{0%{opacity:.8}100%{opacity:0}}
+#photoStatus{position:absolute;bottom:3.75vh;right:calc(3.15vw + clamp(50px,4vw,80px) + 12px);color:#fff;background:#24232cd9;border-radius:8px;padding:9px 13px;font:13px Arial,sans-serif;pointer-events:none;z-index:8}
+
+#stage.orbit-dragging,#stage.orbit-dragging canvas{cursor:grabbing;user-select:none}
+/* Touch-only quarter-turn controls. */
+#mobileRotate{display:none;position:absolute;left:max(12px,env(safe-area-inset-left));bottom:max(18px,env(safe-area-inset-bottom));gap:8px;z-index:6;pointer-events:auto;touch-action:manipulation}
+body.game-view.mobile-mode #mobileRotate{display:flex}
+body.photo-view #mobileRotate{display:none!important}
+#mobileRotate button{display:grid;place-items:center;width:48px;height:48px;border:1px solid #ffffff28;border-radius:50%;background:#242327c9;color:#fff;box-shadow:0 2px 8px #0003;cursor:pointer;transition:background .15s,transform .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#mobileRotate button svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:2.3;stroke-linecap:round;stroke-linejoin:round}
+#mobileRotate button:active{transform:scale(.9);background:#55545acc}
+
+/* Item selection menu — a three-column icon grid, independent of the camera. */
+#catalogGrid{--cat-size:clamp(32px,5.9vh,68px);--cat-gap:clamp(4px,.75vh,9px);position:absolute;top:clamp(52px,8.7vh,100px);left:clamp(5px,.42vw,9px);display:grid;grid-template-columns:repeat(3,var(--cat-size));gap:var(--cat-gap);max-height:calc(100dvh - clamp(52px,8.7vh,100px) - 14px);overflow-y:auto;scrollbar-width:none;visibility:hidden;pointer-events:none;opacity:0;transition:opacity .2s,visibility 0s linear .32s;z-index:5;padding:1px 3px 3px 1px;align-content:start}
+#catalogGrid::-webkit-scrollbar{display:none}
+#catalogGrid.catalog-open{visibility:visible;pointer-events:auto;opacity:1;transition:opacity .16s,visibility 0s}
+.catalog-category{width:var(--cat-size);height:var(--cat-size);padding:calc(var(--cat-size)*.19);border:0;border-radius:50%;background:#16161965;color:#fff;display:grid;place-items:center;cursor:pointer;transform:translateX(-24px) scale(.72);opacity:0;transition:transform .18s ease,opacity .18s ease,background-color .15s,color .15s;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+#catalogGrid.catalog-open .catalog-category{opacity:1;transform:translateX(0) scale(1);transition-delay:calc(var(--cat-row)*14ms)}
+.catalog-category svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:2.1;stroke-linejoin:round;stroke-linecap:round}
+.catalog-category:hover{background:#ffffff24}
+.catalog-category[aria-pressed="true"]{background:#ffffff28;color:#fff;box-shadow:inset 0 0 0 1px #ffffff55}
+#catalogGrid.catalog-instant,#catalogGrid.catalog-instant .catalog-category{transition:none!important}
+body.photo-view #catalogGrid{display:none!important}
+body.mobile-mode #catalogGrid{--cat-size:clamp(35px,5.9vh,60px);max-height:calc(100dvh - clamp(52px,8.7vh,100px) - 86px)}
+
+
+/* Original-reference catalogue: individual horizontal cascade, in both directions. */
+#catalogGrid{
+ --cat-step:26ms;--cat-duration:180ms;
+ --cat-travel:calc(0px - var(--cat-size) - var(--cat-size) - var(--cat-size) - var(--cat-gap) - var(--cat-gap) - 12px);
+ opacity:1;overflow-x:hidden;
+ transition:visibility 0s linear 1060ms;
+}
+#catalogGrid.catalog-open{opacity:1;transition:visibility 0s}
+#catalogGrid .catalog-category{
+ opacity:1;transform:translate3d(var(--cat-travel),0,0);
+ transition:transform var(--cat-duration) cubic-bezier(.55,.085,.68,.53),background-color .15s,color .15s;
+ transition-delay:calc(var(--cat-index,0)*var(--cat-step)),0s,0s;
+}
+#catalogGrid.catalog-open .catalog-category{
+ opacity:1;transform:translate3d(0,0,0);
+ transition:transform var(--cat-duration) cubic-bezier(.165,.84,.44,1),background-color .15s,color .15s;
+ transition-delay:calc(var(--cat-index,0)*var(--cat-step)),0s,0s;
+}
+#catalogGrid.catalog-instant,#catalogGrid.catalog-instant .catalog-category{transition:none!important}
+
+
+/* Solid furniture pictograms */
+#catalogGrid .catalog-category{padding:calc(var(--cat-size)*.21);color:#fff}
+#catalogGrid .catalog-category svg{fill:currentColor;stroke:none;overflow:visible}
+
+
+/* One interruptible catalogue timeline; no delayed transitions left behind. */
+#catalogGrid,#catalogGrid.catalog-open{transition:none;opacity:1}
+#catalogGrid .catalog-category,#catalogGrid.catalog-open .catalog-category{
+ opacity:1;transform:translate3d(calc(var(--cat-travel) * var(--cat-offset,1)),0,0);
+ transition:background-color .15s,color .15s;transition-delay:0s;
+}
+
+
+/* Blueprint workbench, independent of the three-dimensional scene. */
+#blueprint{position:fixed;inset:0;z-index:60;background:radial-gradient(ellipse at 50% 50%,#3a3a39 35%,#313131 75%,#202020);color:#fff;overflow:hidden;visibility:hidden;transform:translateY(105%);transition:transform .32s cubic-bezier(.22,.61,.36,1),visibility 0s linear .32s;touch-action:none;user-select:none}
+body.blueprint-view #blueprint{transform:translateY(0);visibility:visible;transition:transform .32s cubic-bezier(.22,.61,.36,1),visibility 0s}
+body.blueprint-view #gameHud{visibility:hidden!important;pointer-events:none}
+body.blueprint-view #gameHud *{pointer-events:none!important}
+#blueprint h2{position:absolute;z-index:3;top:3.9vh;left:0;right:0;text-align:center;font:300 clamp(16px,2.9vh,34px) Arial,sans-serif;letter-spacing:.055em;margin:0;pointer-events:none}
+#bpGrid{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
+#bpLines{stroke:#777;stroke-opacity:.45;stroke-width:1.3}
+#bpDots{fill:#c0c0bf}
+#bpWalls{stroke:white;stroke-width:12;stroke-linecap:round;stroke-linejoin:round;fill:none}
+#bpPreview{stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-dasharray:15 12;opacity:.65;fill:none}
+#bpPreview.bp-erasing{stroke:#ffb7ae}
+.bp-tools{position:absolute;bottom:max(1vh,env(safe-area-inset-bottom));display:flex;gap:clamp(5px,.65vw,12px);z-index:5}
+.bp-left{left:5.7vw}.bp-right{right:6.2vw}
+.bp-tools button{display:grid;place-items:center;width:clamp(44px,7vh,80px);aspect-ratio:1;border:0;border-radius:50%;background:#fff;color:#262727;padding:20%;padding:clamp(10px,1.6vh,19px);box-shadow:0 2px 5px #0004;cursor:pointer;transition:transform .12s,background .15s,color .15s}
+.bp-tools button[aria-pressed="true"]{background:#292929;color:#fff}.bp-tools button:active{transform:scale(.9)}
+.bp-tools svg{width:100%;height:100%;fill:currentColor}
+.bp-desk-props{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+.bp-cup{position:absolute;top:-8vh;left:-7vh;width:23vh;height:23vh;border:2.1vh solid #747677;border-radius:50%;background:radial-gradient(ellipse at 40% 60%,#a98762,#e0c6a1 46%,#6f4c2c 70%);box-shadow:3px 12px 12px #0009,inset 0 0 12px #0009;transform:rotate(-22deg)}
+.bp-ruler{position:absolute;top:1vh;right:-10vh;width:28vh;height:5vh;transform:rotate(40deg);background:repeating-linear-gradient(90deg,#0004 0 1px,transparent 1px 9px),linear-gradient(#c2a27c,#9a7755);border:3px solid #584b3e;box-shadow:0 4px 7px #0009}
+.bp-pencil{position:absolute;right:-6vh;width:20vh;height:.9vh;transform:rotate(48deg);background:linear-gradient(90deg,#bbb6a6 0 12%,#ccb18c 12% 28%,#c7a66b 28% 100%);clip-path:polygon(0 50%,25% 0,100% 0,100% 100%,25% 100%);filter:drop-shadow(0 3px 2px #0009)}
+.bp-pencil.p1{top:13vh}.bp-pencil.p2{top:24vh;right:-10vh;transform:rotate(32deg)}
+.bp-notes{position:absolute;right:-.4vw;top:45%;color:#c6c6c460;font:italic clamp(15px,3vh,36px) cursive;transform:rotate(-12deg)}
+.bp-paper-edge{position:absolute;inset:0;pointer-events:none;z-index:2;box-shadow:inset 0 0 65px 9px #0005}
+#bpStatus{position:absolute;bottom:10vh;left:50%;transform:translateX(-50%);max-width:90vw;background:#1b1b1bea;padding:10px 16px;border-radius:5px;font:14px Arial,sans-serif;text-align:center;z-index:7}
+#bpConfirm{position:absolute;inset:0;display:grid;place-items:center;z-index:10;background:#0002;touch-action:manipulation}
+#bpConfirm[hidden],#bpStatus[hidden]{display:none!important}
+.bp-dialog{background:#242424e8;width:min(410px,85vw);text-align:center;padding:24px 24px 20px;border-radius:6px;box-shadow:0 4px 20px #0003}
+.bp-dialog h3{font:700 clamp(20px,3vh,32px) MenuCondensed,Arial,sans-serif;margin:0 0 12px}
+.bp-dialog p{font:14px/1.4 Arial,sans-serif;margin:0 0 16px}
+.bp-dialog>div{display:flex;justify-content:center;gap:20px}
+.bp-dialog button{background:#fff;color:#292929;border:0;border-radius:4px;min-width:96px;padding:7px 15px;font:700 20px MenuCondensed,Arial,sans-serif;cursor:pointer}
+@media(max-aspect-ratio:4/5){.bp-cup{width:15vh;height:15vh;top:-7vh}.bp-ruler{width:18vh;right:-9vh}.bp-pencil,.bp-notes{opacity:.55}.bp-left{left:4vw}.bp-right{right:4vw}}
+
+
+/* Continuous blueprint drawing, no dotted path or visible snap markers. */
+#bpDots{display:none!important}
+#bpLines{stroke-opacity:.30}
+#bpPreview,#bpPreview line{stroke-dasharray:none!important;stroke:#fff;stroke-linecap:round;opacity:1}
+#bpPreview{opacity:.82}
+#bpWalls line{transition:opacity 140ms ease,stroke-width 140ms ease;opacity:1}
+#bpWalls line.bp-wall-removing{opacity:0;stroke-width:0}
+#blueprint{opacity:0;transform:translateY(100%);transition:transform .28s cubic-bezier(.22,.61,.36,1),opacity .22s ease,visibility 0s linear .28s}
+body.blueprint-view #blueprint{opacity:1;transform:translateY(0);transition:transform .28s cubic-bezier(.22,.61,.36,1),opacity .22s ease,visibility 0s}
+
+
+/* Compact in-game HSV color picker. */
+#colorPanel{--cp-size:clamp(140px,12.75vw,246px);position:absolute;right:max(25px,1.55vw);bottom:max(25px,2.7vh);width:calc(var(--cp-size) + 29px);box-sizing:border-box;padding:8px;background:#252228da;border-radius:14px;z-index:7;pointer-events:none;visibility:hidden;opacity:0;transform:translateX(16px);transition:transform .2s cubic-bezier(.22,.61,.36,1),opacity .2s,visibility 0s linear .2s;color:#fff}
+#colorPanel.cp-open{visibility:visible;pointer-events:auto;opacity:1;transform:translateX(0);transition:transform .2s cubic-bezier(.22,.61,.36,1),opacity .2s,visibility 0s}
+.cp-head{height:clamp(38px,6.3vh,70px)}
+#cpSwatch{display:block;width:52px;height:22px;border-radius:4px;background:var(--cp-color,#2a0637)}
+.cp-picker{display:flex;gap:4px;align-items:stretch}
+#cpSV{position:relative;width:var(--cp-size);aspect-ratio:1;background:linear-gradient(to top,#000,transparent),linear-gradient(to right,#fff,var(--cp-hue,#b000ff));box-shadow:inset 0 0 0 1px #0007;cursor:crosshair;touch-action:none}
+#cpHue{position:relative;flex:1;min-width:14px;border-radius:9px;background:linear-gradient(to bottom,#f00 0%,#f0f 16.6667%,#00f 33.3333%,#0ff 50%,#0f0 66.6667%,#ff0 83.3333%,#f00 100%);cursor:ns-resize;touch-action:none}
+#cpSVMarker,#cpHueMarker{position:absolute;box-sizing:border-box;width:13px;height:13px;border:2px solid #fff;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;box-shadow:0 0 2px #0007}
+#cpHueMarker{left:50%;width:16px;height:16px;border-width:3px}
+#cpHex{display:block;box-sizing:border-box;width:100%;margin-top:8px;border:0;border-radius:15px;background:#171619b5;color:#fff;text-align:center;font:14px Arial,sans-serif;height:25px;outline:none;text-transform:uppercase}
+#cpHex:focus{box-shadow:0 0 0 1px #fff8}
+.cp-side{position:absolute;left:100%;top:0;display:grid;gap:4px;margin-left:3px}
+.cp-side button{display:grid;place-items:center;width:22px;height:22px;padding:3px;border:0;border-radius:50%;cursor:pointer;background:#242228;color:#fff}
+#cpClose{background:#e53939}
+#cpClose:active{transform:scale(.9)}
+#cpLock svg{width:100%;height:100%}
+#cpLock[aria-pressed="true"]{background:#5b5a60}
+#gamePalette span{background:var(--cp-color,#2a0637)}
+body.photo-view #colorPanel,body.blueprint-view #colorPanel,body.video-view #colorPanel{display:none!important}
+@media(max-width:760px){#colorPanel{--cp-size:clamp(115px,34vw,180px);right:28px;bottom:max(15px,env(safe-area-inset-bottom));width:calc(var(--cp-size) + 29px)}.cp-head{height:30px}}
+
+
+/* Background color palette, matching the recorded behavior. */
+#colorPanel{background:#17161955;transform:scale(.76);transform-origin:bottom right;transition:transform .22s cubic-bezier(.22,.61,.36,1),opacity .2s,visibility 0s linear .22s}
+#colorPanel.cp-open{transform:scale(1);transition:transform .22s cubic-bezier(.22,.61,.36,1),opacity .2s,visibility 0s}
+.cp-head{display:flex;align-items:flex-start;gap:6px}
+.cp-head .cp-preset{display:block;width:clamp(29px,3.15vw,52px);height:clamp(14px,1.35vw,22px);padding:0;border:1px solid #ffffff13;border-radius:4px;background:var(--preset-color);cursor:pointer;touch-action:manipulation}
+.cp-head .cp-preset:hover{outline:1px solid #ffffff75}
+#cpHex{background:#15141955}
+
+
+/* Furniture catalog starter item; no changes to the existing category grid. */
+#catalogItemPanel{position:absolute;left:calc(clamp(5px,.42vw,9px) + 3 * clamp(32px,5.9vh,68px) + 2 * clamp(4px,.75vh,9px) + 12px);top:clamp(52px,8.7vh,100px);z-index:8;pointer-events:auto}
+#catalogItemPanel[hidden]{display:none!important}
+#catalogTable{width:clamp(76px,8vw,112px);padding:10px 6px;border:0;border-radius:9px;background:#18171dc9;color:#fff;display:grid;justify-items:center;gap:6px;font:12px Arial,sans-serif;cursor:pointer}
+#catalogTable svg{width:58px;height:44px;max-width:100%}
+#catalogTable:hover{background:#37343c}
+body.photo-view #catalogItemPanel,body.blueprint-view #catalogItemPanel{display:none!important}
+
+
+/* Three-column furniture browser.  The panel scales as a single unit. */
+#catalogItemPanel{
+ --ci-cat:clamp(32px,5.9vh,68px);--ci-cat-gap:clamp(4px,.75vh,9px);
+ --ci-gap:clamp(4px,1.05vh,12px);--ci-left:calc(clamp(5px,.42vw,9px) + 3 * var(--ci-cat) + 2 * var(--ci-cat-gap) + 3.1vh);
+ --ci-card:min(clamp(42px,11.65vh,150px),calc((100vw - var(--ci-left) - 2 * var(--ci-gap) - 26px)/3));
+ position:absolute;left:var(--ci-left);top:10vh;bottom:10vh;width:calc(3 * var(--ci-card) + 2 * var(--ci-gap) + 16px);box-sizing:border-box;
+ background:#19181d46;border-radius:3px;padding:5px 3px 5px 5px;transform:scale(0);transform-origin:top left;z-index:8;pointer-events:auto;
+}
+#catalogItemPanel[hidden]{display:none!important}
+#catalogItemPanel[inert]{pointer-events:none}
+#catalogItemsScroll{height:100%;overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:#e9e9e9 #0003}
+#catalogItemsScroll::-webkit-scrollbar{width:5px}
+#catalogItemsScroll::-webkit-scrollbar-thumb{background:#e9e9e9;border-radius:4px}
+#catalogItemsScroll::-webkit-scrollbar-track{background:#0003}
+#catalogItemsGrid{display:grid;grid-template-columns:repeat(3,var(--ci-card));gap:var(--ci-gap);align-content:start;padding-right:3px}
+#catalogItemsGrid .catalog-item-placeholder,#catalogItemsGrid #catalogTable{width:var(--ci-card);height:var(--ci-card);aspect-ratio:1;border-radius:5px;box-sizing:border-box;border:1px solid #fff7;background:linear-gradient(155deg,#b8edf5 0%,#d9edef 48%,#e7e7e7 100%);box-shadow:0 1px 2px #0002}
+#catalogItemsGrid .catalog-item-placeholder{pointer-events:none}
+#catalogItemsGrid #catalogTable{padding:7px;display:grid;align-content:center;justify-items:center;color:#3c3c3c;gap:4px;transition:filter 100ms,transform 100ms}
+#catalogItemsGrid #catalogTable svg{width:80%;height:auto;max-height:75%}
+#catalogItemsGrid #catalogTable:hover{filter:brightness(1.12)}
+#catalogItemsGrid #catalogTable:active{transform:scale(.96)}
+body.mobile-mode #catalogItemPanel{--ci-cat:clamp(35px,5.9vh,60px);bottom:max(90px,10vh)}
+body.video-view #catalogItemPanel,body.photo-view #catalogItemPanel,body.blueprint-view #catalogItemPanel{display:none!important}
+
+
+/* Furniture editor controls. */
+#decorTools,#decorScale,#decorHint,#decorTrash,#deMobileTurn{position:absolute;z-index:9;color:#fff;pointer-events:auto}
+#decorTools[hidden],#decorScale[hidden],#decorHint[hidden],#decorTrash[hidden],#deMobileTurn[hidden]{display:none!important}
+#decorTools{--de-size:clamp(30px,4.15vh,48px);transform:translate(-50%,-50%);width:calc(var(--de-size)*5);pointer-events:none}
+.de-row{display:flex;gap:4px;justify-content:center;pointer-events:none}
+.de-colors{padding-left:calc(var(--de-size)*.9);margin-bottom:4px}
+.de-delete{margin-top:4px;padding-right:calc(var(--de-size)*.8)}
+.de-btn{pointer-events:auto;display:grid;place-items:center;width:var(--de-size);height:var(--de-size);padding:5px;border-radius:50%;border:0;background:#131313;color:#6bf36c;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff0a}
+.de-btn svg{width:100%;height:100%;display:block}
+.de-btn:hover{filter:brightness(1.2)}.de-btn:active{transform:scale(.9)}
+.de-btn.de-red{color:#f44158}.de-btn.de-blue{color:#71cbe8}
+#deCollision[aria-pressed="false"]{color:#e64c55}
+.de-swatch,.de-rainbow{width:100%;aspect-ratio:1;border-radius:50%;box-shadow:inset 0 0 0 1px #fff5;display:block}
+.de-rainbow{background:conic-gradient(#f44,#ff0,#6f4,#4ff,#44f,#f4f,#f44);position:relative}
+.de-rainbow:after{content:"";position:absolute;inset:35%;background:#111;border-radius:50%}
+#decorScale{transform:translate(-50%,0);width:min(420px,70vw);padding:10px 12px;background:#1b19196b;border-radius:13px;font:clamp(11px,1.1vw,17px) Arial,sans-serif}
+.de-scale-row{display:grid;grid-template-columns:15px minmax(30px,1fr) 48px 66px;gap:6px;align-items:center;margin:5px 0}
+.de-scale-row input[type=range]{width:100%;min-width:0;accent-color:#fff;height:6px;cursor:pointer}
+.de-scale-row input[type=number]{width:100%;box-sizing:border-box;background:white;color:#272727;border:0;border-radius:10px;text-align:center;appearance:textfield}
+.de-scale-row input::-webkit-inner-spin-button{appearance:none}
+.de-scale-row span{font-family:MenuCondensed,Arial,sans-serif;font-size:clamp(12px,1.15vw,20px);white-space:nowrap}
+#deScaleClose,#deScaleLock{position:absolute;left:100%;margin-left:5px;top:0;width:22px;height:22px;border:0;border-radius:50%;background:#e83144;color:#fff;cursor:pointer;padding:3px}
+#deScaleLock{top:28px;background:#2229}#deScaleLock[aria-pressed=true]{background:#686868}#deScaleLock svg{width:100%;height:100%}
+#decorHint{right:0;top:50%;transform:translateY(-50%);padding:12px 14px;border-radius:13px 0 0 13px;background:#1514196b;text-align:right;font:clamp(10px,1.05vw,21px)/1.5 Arial,sans-serif;pointer-events:none}
+#decorHint strong{display:block;margin-bottom:9px}#decorHint div{margin:6px 0}
+#decorTrash{bottom:3.5vh;right:3vw;width:clamp(37px,6.6vh,65px);height:clamp(37px,6.6vh,65px);background:none;border:0;cursor:pointer;padding:3px}
+#decorTrash svg{width:100%;height:100%}#decorTrash:hover{color:#f54d60}
+#deMobileTurn{bottom:4vh;left:50%;transform:translateX(-50%);display:flex;gap:10px}
+#deMobileTurn button{width:44px;height:44px;border:0;border-radius:50%;background:#151419b5;color:white;font-size:25px}
+body.decor-edit #gameCameraHint{visibility:hidden!important;opacity:0!important}
+body.mobile-mode #decorHint,body.photo-view #decorHint,body.video-view #decorHint,body.blueprint-view #decorHint{display:none!important}
+body.photo-view #decorTools,body.video-view #decorTools,body.blueprint-view #decorTools,body.photo-view #decorTrash,body.video-view #decorTrash,body.blueprint-view #decorTrash,body.photo-view #decorScale,body.video-view #decorScale,body.blueprint-view #decorScale,body.photo-view #deMobileTurn,body.video-view #deMobileTurn,body.blueprint-view #deMobileTurn{display:none!important}
+
+/* Weather: finer rain and snow, without a screen-wide blue overlay. */
+#weatherParticles.wx-active{opacity:.38}
+#weatherParticles i{width:1px;height:14px;background:linear-gradient(transparent,#b0c2d0a0)}
+#weatherParticles.wx-snow i{width:2px;height:2px;box-shadow:0 0 2px #e5e6ee55;background:#fff}
+/* Match the original custom weather panel footprint. */
+#weatherPanel{--wx-u:clamp(.55px,.104167vw,1px);box-sizing:border-box;width:min(410px,23vw);min-width:205px;top:clamp(30px,3.7vw,77px);right:clamp(12px,1.3vw,25px);padding:calc(8 * var(--wx-u));background:#201e2460;box-shadow:none;border-radius:calc(14 * var(--wx-u))}
+#weatherPanel h2{font-size:calc(28 * var(--wx-u));margin:0 0 calc(8 * var(--wx-u))}
+#weatherPanel .weather-control{padding:calc(8 * var(--wx-u));margin-bottom:calc(11 * var(--wx-u));border-radius:calc(12 * var(--wx-u))}
+#weatherPanel .weather-row{gap:calc(8 * var(--wx-u))}
+#weatherPanel .weather-row input[type=range]{height:calc(7 * var(--wx-u))}
+#weatherPanel .weather-row input[type=range]::-webkit-slider-thumb{width:calc(19 * var(--wx-u));height:calc(19 * var(--wx-u))}
+#weatherPanel .weather-symbol,#weatherPanel .weather-temp span{width:calc(35 * var(--wx-u));font-size:calc(26 * var(--wx-u))}
+#weatherPanel .weather-row input[type=number]{width:calc(64 * var(--wx-u));font-size:calc(18 * var(--wx-u));padding:calc(2 * var(--wx-u))}
+#weatherPanel .weather-row input[type=color]{width:calc(44 * var(--wx-u));height:calc(25 * var(--wx-u))}
+#weatherPanel .weather-temp{margin-top:calc(9 * var(--wx-u));padding-right:calc(8 * var(--wx-u))}
+#weatherPanel .weather-options{gap:calc(22 * var(--wx-u));padding:0 calc(4 * var(--wx-u))}
+#weatherPanel .weather-options label{gap:calc(8 * var(--wx-u))}
+#weatherPanel .weather-options label span{width:calc(38 * var(--wx-u));height:calc(38 * var(--wx-u))}
+#weatherPanel .weather-options input{width:calc(20 * var(--wx-u));height:calc(20 * var(--wx-u))}
+#weatherPanel #wxReset{width:calc(39 * var(--wx-u));height:calc(39 * var(--wx-u));padding:calc(5 * var(--wx-u))}
+@media(max-width:760px){#weatherPanel{width:min(255px,74vw);--wx-u:.65px;right:8px}}
+
+/* Eight recent paint swatches, arranged in two compact rows. */
+#colorPanel .cp-head{display:grid;grid-template-columns:repeat(4,1fr);gap:3px;height:auto;margin-bottom:5px}
+#colorPanel .cp-head .cp-preset{width:100%;height:clamp(11px,1.2vw,21px);border-radius:3px}
+#colorPanel{--cp-size:clamp(120px,12.75vw,246px)}
+
+body.paint-palette-open #gameCameraHint{visibility:hidden!important;opacity:0!important}
+
+#catalogItemsGrid .ex-card{width:var(--ci-card);height:var(--ci-card);border-radius:5px;border:1px solid #fff8;background:linear-gradient(155deg,#b8edf5,#e6e6e6);color:#34383b;padding:3px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;cursor:pointer;overflow:hidden}
+#catalogItemsGrid .ex-card img{width:100%;height:80%;object-fit:contain;pointer-events:none}
+#catalogItemsGrid .ex-card span{font:clamp(8px,1.2vh,13px) Arial,sans-serif;line-height:1.05;text-align:center}
+#catalogItemsGrid .ex-card:hover{filter:brightness(1.12)}
+#catalogItemsGrid .ex-card:active{transform:scale(.96)}
+#catalogItemsGrid .ex-material[data-material=wood]{background:repeating-linear-gradient(0deg,#9e7d58 0 11px,#765b42 12px,#ac8c66 13px 24px);color:white}
+#catalogItemsGrid .ex-material[data-material=tile]{background:repeating-conic-gradient(#d8d7ce 0 25%,#b8b9b4 0 50%) 0/24px 24px}
+#catalogItemsGrid .ex-material[data-material=stone]{background:linear-gradient(135deg,#aaa,#e3e3de,#777)}
+#catalogItemsGrid .ex-material[data-material=carpet]{background:#9e939e;color:white}
+#catalogItemsGrid .ex-empty{font-size:12px;color:#fff;grid-column:1/-1}
+
+#exLampPanel{position:absolute;right:18px;bottom:90px;z-index:9;width:clamp(155px,16vw,245px);background:#171619cc;color:#fff;border-radius:12px;padding:12px;pointer-events:auto;font:13px Arial,sans-serif}
+#exLampPanel[hidden]{display:none!important}#exLampPanel strong{display:block;text-align:center;margin-bottom:10px}#exLampPanel label{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:8px 0}#exLampPanel input[type=range]{width:100%;accent-color:#fff}#exLampPanel input[type=color]{width:42px;height:25px;margin-left:auto;border:0;background:transparent}
+body.photo-view #exLampPanel,body.blueprint-view #exLampPanel,body.video-view #exLampPanel{display:none!important}
+
+#catalogItemsGrid .ex-card img{height:100%;max-height:100%}
+#catalogItemsGrid .ex-card{position:relative}
+#catalogItemsGrid .ex-paint-swatch{border:1px solid #fff6;border-radius:5px;width:var(--ci-card);height:var(--ci-card);cursor:pointer}
+#catalogItemsGrid .ex-paint-swatch:hover{outline:2px solid #fff}
+
